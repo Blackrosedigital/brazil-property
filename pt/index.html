@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Imóveis no Brasil</title>
+<meta name="claude:search" content="Página única em português de um serviço de concierge imobiliário no Rio de Janeiro e em Salvador. O visitante vê por que investir no Brasil, compara as duas cidades, conhece dois exemplos reais de compra e pede um guia gratuito por WhatsApp ou e-mail. Abertura com céu noturno, sol nascendo sobre o mar, farol e morro, em preto, creme e dourado.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, calm and premium: a personal concierge, not a hard sell
+   IDEA the brand's own rising sun, seen as dawn over Brazil's coast
+   PICTURE full-bleed dawn scene: gold sun on the horizon, Sugarloaf left, Barra lighthouse right
+   COLOUR brand: near-black #0D0E11, cream #F4F1EC, gold #F2B544
+   TYPE Space Grotesk 700 display + Inter text
+   LAYOUT laptop: scene full width, title top-left over sky; phone: title, scene, buttons */
+:root{color-scheme:light dark;--night:#0D0E11;--night2:#1A1B20;--cream:#F4F1EC;--cream2:#ECE8E1;--gold:#F2B544;--golddk:#8A6A2A;--bg:light-dark(#F4F1EC,#0D0E11);--ink:light-dark(#0D0E11,#F4F1EC);--muted:light-dark(#4A4740,#B9B4AA);--card:light-dark(#FFFFFF,#1A1B20);--rule:light-dark(#DDD7CC,#2C2D33);--goldink:light-dark(#8A6A2A,#F2B544)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:12px}
+h3{font-size:20px;font-weight:700}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(40px,6vw,80px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.lede{color:var(--muted);max-width:62ch;font-size:17px}
+.hero{background:var(--night);color:var(--cream);position:relative;margin-top:calc(-1*env(safe-area-inset-top,0px))}
+.nav{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:calc(env(safe-area-inset-top,0px) + 20px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand b{display:block;font:700 22px/1 'Space Grotesk',sans-serif;color:var(--cream)}
+.brand b i{color:var(--gold);font-style:normal}
+.brand small{display:block;font-size:13px;color:var(--gold);margin-top:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid var(--gold);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.solid{background:var(--gold);color:var(--night)}
+.ghost{color:var(--cream)}
+.scene{position:relative;height:clamp(420px,62vh,620px)}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.copy{position:absolute;z-index:1;top:clamp(20px,4vw,56px);left:max(5vw,16px);right:max(5vw,16px);max-width:640px}
+.copy h1{font-size:clamp(34px,5vw,60px);color:var(--cream)}
+.copy p{margin-top:16px;font-size:18px;color:var(--cream2);max-width:46ch}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:16px;overflow:hidden;margin-top:28px}
+.fig{background:var(--card);padding:22px}
+.fig b{display:block;font:700 clamp(30px,3.4vw,40px)/1 'Space Grotesk',sans-serif;color:var(--goldink);white-space:nowrap}
+.fig span{display:block;margin-top:10px;color:var(--muted);font-size:15px}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:28px}
+.city{background:var(--card);border:1px solid var(--rule);border-radius:18px;overflow:hidden}
+.city header{background:var(--night);color:var(--cream);padding:22px 24px;display:flex;justify-content:space-between;align-items:end;gap:12px}
+.city header h3{font-size:26px}
+.city header span{color:var(--gold);font-size:14px;text-align:right}
+.city dl{margin:0;padding:8px 24px 20px}
+.city dl div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.city dl div:last-child{border:0}
+.city dt{color:var(--muted)}
+.city dd{margin:0;font-weight:600;text-align:right}
+.case{background:var(--card);border:1px solid var(--rule);border-radius:18px;padding:24px}
+.case p{color:var(--muted);margin-top:10px}
+.mult{display:flex;align-items:baseline;gap:10px;margin-top:18px}
+.mult b{font:700 44px/1 'Space Grotesk',sans-serif;color:var(--goldink)}
+.bars{margin-top:14px;display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.4em;gap:10px;align-items:center;font-size:14px}
+.bar i{display:block;height:12px;border-radius:6px;background:var(--goldink)}
+.bar.q i{background:var(--rule)}
+.bar em{font-style:normal;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dark{background:var(--night);color:var(--cream)}
+.dark .lede{color:var(--cream2)}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:20px;margin-top:28px}
+.svc div{border-top:2px solid var(--gold);padding-top:14px}
+.svc p{color:var(--cream2);margin-top:6px;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:28px;counter-reset:s}
+.steps li{list-style:none;counter-increment:s;background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:22px}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--gold);color:var(--night);font:700 18px 'Space Grotesk',sans-serif;margin-bottom:14px}
+ol.steps{padding:0;margin-bottom:0}
+.steps p{color:var(--muted);margin-top:6px;font-size:15px}
+.get{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center}
+.contact{background:var(--night2);border:1px solid #2C2D33;border-radius:18px;padding:26px;display:grid;gap:14px}
+.contact .btn{width:100%}
+.contact p{color:var(--cream2);font-size:15px;text-align:center}
+.inc{margin-top:18px;padding-left:20px;color:var(--cream2)}
+.inc li{margin:6px 0}
+footer{border-top:3px solid var(--gold);background:var(--night);color:var(--cream2);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
+footer small{display:block;max-width:70ch;color:#9C978D;margin-top:14px;font-size:13px}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.get{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.split{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}.scene{height:560px}.copy p{font-size:16px}.nav .solid{display:none}}
+@media(prefers-reduced-motion:reduce){.btn{transition:none}#sun{animation:none}}
+#sun{animation:rise 2.4s ease-out both}
+@keyframes rise{from{transform:translateY(60px)}to{transform:translateY(0)}}
+</style>
+
+</head>
+<body>
+<div class="hero">
+  <nav class="nav">
+    <a class="brand" href="#top" aria-label="Christopher Mensah, Concierge imobiliário no Brasil">
+      <svg viewBox="0 0 64 64" width="48" height="48" aria-hidden="true"><defs><clipPath id="lg"><rect width="64" height="64" rx="14"/></clipPath></defs><rect width="64" height="64" rx="14" fill="#1A1B20"/><g clip-path="url(#lg)"><circle cx="32" cy="66" r="18" fill="#F2B544"/><circle cx="32" cy="66" r="25" fill="none" stroke="#F2B544" stroke-width="3"/></g><path d="M27.4 17.3 A10 10 0 1 0 27.4 32.7" fill="none" stroke="#ECE8E1" stroke-width="4.5" stroke-linecap="round"/><path d="M32 35 V15 L41 26 L50 15 V35" fill="none" stroke="#ECE8E1" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span><b>Christopher Mensah<i>.</i></b><small>Concierge imobiliário no Brasil</small></span>
+    </a>
+    <div style="display:flex;gap:10px;align-items:center"><a class="btn ghost" href="../" style="min-height:40px;padding:0 16px">English</a> <a class="btn solid" href="#guide">Receba o guia gratuito</a></div>
+  </nav>
+  <div class="scene" id="top">
+    <svg viewBox="0 0 1200 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0D0E11"/><stop offset=".62" stop-color="#2A2016"/><stop offset=".8" stop-color="#5A3E1C"/></linearGradient>
+        <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A2A16"/><stop offset="1" stop-color="#0D0E11"/></linearGradient>
+        <clipPath id="above"><rect width="1200" height="470"/></clipPath>
+      </defs>
+      <rect width="1200" height="600" fill="url(#sky)"/>
+      <g clip-path="url(#above)"><g id="sun"><circle cx="860" cy="470" r="120" fill="#F2B544"/><circle cx="860" cy="470" r="160" fill="none" stroke="#F2B544" stroke-width="10" opacity=".85"/><circle cx="860" cy="470" r="200" fill="none" stroke="#F2B544" stroke-width="3" opacity=".35"/></g></g>
+      <path d="M-20 470 C40 420 70 300 130 250 C175 214 215 250 232 320 C246 380 270 430 300 470Z" fill="#17181C"/>
+      <path d="M210 470 C250 440 280 380 320 370 C352 362 372 402 392 440 L410 470Z" fill="#1F2025"/>
+      <rect x="0" y="470" width="1200" height="130" fill="url(#sea)"/>
+      <g fill="#F2B544" opacity=".55"><rect x="780" y="482" width="160" height="4" rx="2"/><rect x="805" y="498" width="110" height="3" rx="1.5"/><rect x="825" y="514" width="70" height="3" rx="1.5"/><rect x="840" y="530" width="40" height="2" rx="1"/></g>
+      <g fill="#ECE8E1" opacity=".08"><rect x="80" y="520" width="220" height="2"/><rect x="860" y="540" width="260" height="2"/><rect x="300" y="560" width="180" height="2"/></g>
+      <g transform="translate(90 0)"><path d="M880 470 L900 432 L1060 432 L1090 470Z" fill="#1F2025"/>
+      <rect x="902" y="420" width="156" height="14" fill="#26272D"/>
+      <path d="M986 420 L992 300 L1016 300 L1022 420Z" fill="#ECE8E1"/>
+      <path d="M1004 300 L1016 300 L1022 420 L1006 420Z" fill="#C9C3B8"/>
+      <rect x="988" y="276" width="32" height="26" fill="#26272D"/><rect x="992" y="281" width="24" height="16" fill="#F2B544"/>
+      <path d="M984 276 L1004 258 L1024 276Z" fill="#26272D"/>
+      <path d="M1016 289 L1200 250 L1200 296Z" fill="#F2B544" opacity=".12"/>
+      </g><g fill="#ECE8E1" opacity=".6"><circle cx="180" cy="90" r="1.6"/><circle cx="420" cy="60" r="1.2"/><circle cx="760" cy="110" r="1.4"/><circle cx="960" cy="70" r="1.8"/><circle cx="1120" cy="140" r="1.2"/><circle cx="330" cy="170" r="1"/></g>
+    </svg>
+    <div class="copy">
+      <h1>Tenha um imóvel no litoral brasileiro, com uma só pessoa cuidando de tudo</h1>
+      <p>Rio de Janeiro e Salvador para investidores do exterior. Eu encontro o imóvel, verifico tudo com cuidado e coordeno advogados, câmbio, mobília e locação, da primeira conversa às chaves.</p>
+      <div class="ctas"><a class="btn solid" href="#guide">Receba o guia gratuito</a><a class="btn ghost" href="https://wa.me/447444461815?text=Ol%C3%A1%20Christopher%2C%20tenho%20interesse%20em%20im%C3%B3veis%20no%20Brasil.">Converse no WhatsApp</a></div>
+    </div>
+  </div>
+</div>
+
+<section class="band"><div class="wrap">
+  <h2>Por que o Brasil, por que agora</h2>
+  <p class="lede">Um longo histórico de valorização, uma libra forte e um mercado em que quem traz recursos do exterior negocia em posição de força.</p>
+  <div class="figs">
+    <div class="fig"><b>8×</b><span>a valorização dos imóveis no Brasil desde 2001, contra 4,5× da inflação (Banco Central do Brasil)</span></div>
+    <div class="fig"><b>R$ 7,49</b><span>por libra em 11/12/2026, perto do nível mais forte em 25 anos. O câmbio oscila nos dois sentidos.</span></div>
+    <div class="fig"><b>+16,25%</b><span>a valorização de Salvador em 2025, a maior entre 56 cidades (FipeZAP)</span></div>
+    <div class="fig"><b>6–7%</b><span>rentabilidade bruta típica do aluguel no Rio e em Salvador</span></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Dois mercados litorâneos</h2>
+  <p class="lede">Salvador oferece preços de entrada menores, aluguéis mais rentáveis e valorização recente mais rápida. O Rio oferece um mercado amplo, liquidez e alguns dos endereços mais conhecidos da América do Sul.</p>
+  <div class="split">
+    <article class="city"><header><h3>Salvador</h3><span>Barra · Ondina · Rio Vermelho<br>Caminho das Árvores · Pituba</span></header>
+      <dl><div><dt>Preço médio anunciado</dt><dd>R$ 8.659/m²</dd></div><div><dt>Valorização em 2025</dt><dd>+16,25%</dd></div><div><dt>Rentabilidade bruta do aluguel</dt><dd>cerca de 7,0%</dd></div><div><dt>Residência por investimento a partir de</dt><dd>R$ 700 mil</dd></div></dl></article>
+    <article class="city"><header><h3>Rio de Janeiro</h3><span>Leblon · Ipanema · Copacabana<br>Barra da Tijuca · Porto Maravilha</span></header>
+      <dl><div><dt>Preço médio anunciado</dt><dd>R$ 11.049/m²</dd></div><div><dt>Valorização em 2025</dt><dd>+5,21%</dd></div><div><dt>Rentabilidade bruta do aluguel</dt><dd>cerca de 6,1%</dd></div><div><dt>Residência por investimento a partir de</dt><dd>R$ 1 milhão</dd></div></dl></article>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Dois exemplos reais em Salvador</h2>
+  <div class="split">
+    <article class="case"><h3>Morada dos Arcos, Imbuí</h3>
+      <p>Comprei aqui na planta um apartamento de 74 m² em abril de 2008, por R$ 188.808, e recebi as chaves em 2010. Apartamentos semelhantes no prédio valem hoje cerca de R$ 700 mil a R$ 750 mil.</p>
+      <div class="mult"><b>3,7–4,0×</b><span>o preço de compra</span></div>
+      <div class="bars"><div class="bar"><span>Este imóvel</span><i style="width:100%"></i><em>3,9×</em></div><div class="bar q"><span>Inflação</span><i style="width:72%"></i><em>2,8×</em></div></div></article>
+    <article class="case"><h3>Le Parc, Avenida Paralela</h3>
+      <p>Lançado em 2007 como o primeiro residencial resort de alto padrão da Bahia. As unidades foram vendidas na planta por cerca de R$ 400 mil, segundo compradores da época; uma unidade de 112 m² está anunciada hoje entre R$ 1,42 milhão e R$ 1,79 milhão.</p>
+      <div class="mult"><b>3,5–4,5×</b><span>o preço de lançamento, em 19 anos</span></div>
+      <div class="bars"><div class="bar"><span>Le Parc</span><i style="width:100%"></i><em>4,0×</em></div><div class="bar q"><span>Inflação</span><i style="width:70%"></i><em>2,8×</em></div></div></article>
+  </div>
+  <p class="lede" style="margin-top:14px;font-size:14px">Os valores de hoje são estimativas a partir dos preços anunciados, não avaliações formais. As barras mostram o meio de cada faixa.</p>
+</div></section>
+
+<section class="band dark"><div class="wrap">
+  <h2>Um único contato para tudo</h2>
+  <p class="lede">Compro e alugo imóveis em Salvador desde 2008 e coordeno todos os demais, para que você não precise fazer isso.</p>
+  <div class="svc">
+    <div><h3>Encontrar o imóvel</h3><p>Usados e na planta, com corretores parceiros credenciados no Rio e em Salvador.</p></div>
+    <div><h3>Jurídico e documentação</h3><p>Advogados independentes, cartórios, seu CPF e análise completa da matrícula.</p></div>
+    <div><h3>Envio de recursos</h3><p>Remessas pela Wise ou por banco, com os registros necessários para levar o dinheiro de volta depois.</p></div>
+    <div><h3>Mobília</h3><p>Designers de interiores para deixar o imóvel pronto para morar ou alugar.</p></div>
+    <div><h3>Locação e administração</h3><p>Administradoras locais que encontram inquilinos e cuidam do imóvel depois da compra.</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Como funciona</h2>
+  <ol class="steps">
+    <li><h3>Primeira conversa</h3><p>Seu orçamento, objetivos e prazos.</p></li>
+    <li><h3>Seleção sob medida</h3><p>Um PDF com os imóveis adequados, com preços, planos de pagamento e due diligence de cada incorporadora. Depois, uma viagem de visita ou uma visita por vídeo, organizadas para você.</p></li>
+    <li><h3>Verificações e compra</h3><p>Due diligence, contratos, envio dos recursos e registro.</p></li>
+    <li><h3>Depois das chaves</h3><p>Mobília, locação e administração contínua.</p></li>
+  </ol>
+</div></section>
+
+<section class="band dark" id="guide"><div class="wrap get">
+  <div>
+    <h2>Receba o guia gratuito do investidor</h2>
+    <p class="lede">Uma breve apresentação das duas cidades, com os números acima e como funciona o processo. Peça e eu envio pessoalmente, em português ou inglês.</p>
+    <ul class="inc"><li>Por que o Brasil agora, e os números de longo prazo</li><li>Rio e Salvador lado a lado</li><li>Exemplos reais de compra</li><li>O guia completo de 29 seções, sob pedido: compra passo a passo, custos e impostos, financiamento, locação, aposentadoria, venda e herança</li></ul>
+  </div>
+  <div class="contact">
+    <a class="btn solid" href="https://wa.me/447444461815?text=Ol%C3%A1%20Christopher%2C%20por%20favor%20me%20envie%20o%20guia%20de%20im%C3%B3veis%20no%20Brasil.">Peça pelo WhatsApp</a>
+    <a class="btn ghost" href="mailto:ChristopherMensah@gmail.com?subject=Guia%20de%20im%C3%B3veis%20no%20Brasil&body=Ol%C3%A1%20Christopher%2C%20por%20favor%20me%20envie%20o%20guia%20de%20im%C3%B3veis%20no%20Brasil.">Peça por e-mail</a>
+    <p>WhatsApp +44 7444 461815<br>ChristopherMensah@gmail.com</p>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <div><b style="font:700 18px 'Space Grotesk',sans-serif;color:var(--cream)">Christopher Mensah<span style="color:var(--gold)">.</span></b> · Concierge imobiliário no Brasil · Rio de Janeiro · Salvador
+  <small>Dados de dezembro de 2026, apenas para informação. Preços de imóveis e taxas de câmbio podem cair e subir. Este material não é aconselhamento jurídico, tributário ou financeiro; procure orientação profissional independente antes de comprar.</small></div>
+  <a class="btn solid" href="#guide">Receba o guia gratuito</a>
+</div></footer>
+
+</body>
+</html>
