@@ -50,6 +50,9 @@ a{color:inherit}
 .fig b{display:block;font:700 clamp(30px,3.4vw,40px)/1 'Space Grotesk',sans-serif;color:var(--goldink);white-space:nowrap}
 .fig span{display:block;margin-top:10px;color:var(--muted);font-size:15px}
 .split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:28px}
+.split.three{grid-template-columns:repeat(auto-fit,minmax(min(100%,19em),1fr))}
+.split.three .mult{flex-direction:column;align-items:flex-start;gap:6px}
+.split.three .mult b{white-space:nowrap}
 .city{background:var(--card);border:1px solid var(--rule);border-radius:18px;overflow:hidden}
 .city header{background:var(--night);color:var(--cream);padding:22px 24px;display:flex;justify-content:space-between;align-items:end;gap:12px}
 .city header h3{font-size:26px}
@@ -158,8 +161,8 @@ footer small{display:block;max-width:70ch;color:#9C978D;margin-top:14px;font-siz
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap">
-  <h2>Dois exemplos reais em Salvador</h2>
-  <div class="split">
+  <h2>Três exemplos reais em Salvador</h2>
+  <div class="split three">
     <article class="case"><h3>Morada dos Arcos, Imbuí</h3>
       <p>Comprei aqui na planta um apartamento de 74 m² em abril de 2008, por R$ 188.808, e recebi as chaves em 2010. Apartamentos semelhantes no prédio valem hoje cerca de R$ 700 mil a R$ 750 mil.</p>
       <div class="mult"><b>3,7–4,0×</b><span>o preço de compra</span></div>
@@ -168,6 +171,10 @@ footer small{display:block;max-width:70ch;color:#9C978D;margin-top:14px;font-siz
       <p>Lançado em 2007 como o primeiro residencial resort de alto padrão da Bahia. As unidades foram vendidas na planta por cerca de R$ 400 mil, segundo compradores da época; uma unidade de 112 m² está anunciada hoje entre R$ 1,42 milhão e R$ 1,79 milhão.</p>
       <div class="mult"><b>3,5–4,5×</b><span>o preço de lançamento, em 19 anos</span></div>
       <div class="bars"><div class="bar"><span>Le Parc</span><i style="width:100%"></i><em>4,0×</em></div><div class="bar q"><span>Inflação</span><i style="width:70%"></i><em>2,8×</em></div></div></article>
+    <article class="case"><h3>Palazzo Residencial, Cidade Jardim</h3>
+      <p>Comprei aqui na planta um apartamento de 70 m² em 2001, por R$ 101.000, recebi as chaves em 2004 e aluguei por cerca de R$ 1.300 por mês. Vendi em 2013 por R$ 290.000, depois de receber cerca de R$ 140 mil em aluguéis.</p>
+      <div class="mult"><b>2,9×</b><span>o preço de compra na venda, cerca de 4,3× com aluguéis</span></div>
+      <div class="bars"><div class="bar"><span>Este imóvel</span><i style="width:100%"></i><em>2,9×</em></div><div class="bar q"><span>Inflação</span><i style="width:76%"></i><em>2,2×</em></div></div></article>
   </div>
   <p class="lede" style="margin-top:14px;font-size:14px">Os valores de hoje são estimativas a partir dos preços anunciados, não avaliações formais. As barras mostram o meio de cada faixa.</p>
 </div></section>

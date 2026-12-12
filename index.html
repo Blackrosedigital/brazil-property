@@ -50,6 +50,9 @@ a{color:inherit}
 .fig b{display:block;font:700 clamp(30px,3.4vw,40px)/1 'Space Grotesk',sans-serif;color:var(--goldink);white-space:nowrap}
 .fig span{display:block;margin-top:10px;color:var(--muted);font-size:15px}
 .split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:28px}
+.split.three{grid-template-columns:repeat(auto-fit,minmax(min(100%,19em),1fr))}
+.split.three .mult{flex-direction:column;align-items:flex-start;gap:6px}
+.split.three .mult b{white-space:nowrap}
 .city{background:var(--card);border:1px solid var(--rule);border-radius:18px;overflow:hidden}
 .city header{background:var(--night);color:var(--cream);padding:22px 24px;display:flex;justify-content:space-between;align-items:end;gap:12px}
 .city header h3{font-size:26px}
@@ -158,8 +161,8 @@ footer small{display:block;max-width:70ch;color:#9C978D;margin-top:14px;font-siz
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap">
-  <h2>Two real examples from Salvador</h2>
-  <div class="split">
+  <h2>Three real examples from Salvador</h2>
+  <div class="split three">
     <article class="case"><h3>Morada dos Arcos, Imbuí</h3>
       <p>I bought a 74 m² flat here off-plan in April 2008 for R$188,808 and got the keys in 2010. Similar flats in the building are worth about R$700,000 to R$750,000 today.</p>
       <div class="mult"><b>3.7–4.0×</b><span>the purchase price</span></div>
@@ -168,6 +171,10 @@ footer small{display:block;max-width:70ch;color:#9C978D;margin-top:14px;font-siz
       <p>Launched in 2007 as Bahia's first high-end residential resort. Units sold off-plan for about R$400,000, according to buyers at the time; a 112 m² unit is listed today at R$1.42m to R$1.79m.</p>
       <div class="mult"><b>3.5–4.5×</b><span>the launch price, in 19 years</span></div>
       <div class="bars"><div class="bar"><span>Le Parc</span><i style="width:100%"></i><em>4.0×</em></div><div class="bar q"><span>Inflation</span><i style="width:70%"></i><em>2.8×</em></div></div></article>
+    <article class="case"><h3>Palazzo Residencial, Cidade Jardim</h3>
+      <p>I bought a 70 m² flat here off-plan in 2001 for R$101,000, got the keys in 2004 and let it for about R$1,300 a month. I sold it in 2013 for R$290,000, after collecting about R$140,000 in rent.</p>
+      <div class="mult"><b>2.9×</b><span>the purchase price on sale, about 4.3× with rent</span></div>
+      <div class="bars"><div class="bar"><span>This flat</span><i style="width:100%"></i><em>2.9×</em></div><div class="bar q"><span>Inflation</span><i style="width:76%"></i><em>2.2×</em></div></div></article>
   </div>
   <p class="lede" style="margin-top:14px;font-size:14px">Today's values are estimates from current asking prices, not formal valuations. Bars show the middle of each range.</p>
 </div></section>
